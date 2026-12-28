@@ -6,7 +6,7 @@ fetch("dadosmedico.csv")
   .then(texto => {
 
     const linhas = texto.split("\n");
-    linhas.shift(); // remove cabeçalho
+    linhas.shift(); // remove o cabeçalho
 
     medicos = linhas
       .filter(l => l.trim() !== "")
@@ -20,25 +20,30 @@ fetch("dadosmedico.csv")
           dia: colunas[5]?.trim(),
           periodo: colunas[6]?.trim(),
           entrada: colunas[7]?.trim(),
-          saida: colunas[8]?.trim()
+          saida: colunas[8]?.trim(),
+          status: colunas[9]?.trim() // LÊ A COLUNA DE STATUS DA ESCALA
         };
       });
 
-    // mostra tabela inicial
+    // mostra a tabela inicial com todos os dados
     mostrarTabela(medicos);
 
-    // preenche filtros
+    // preenche as opções dos seletores de filtro
     preencherFiltros();
   })
   .catch(erro => console.error("Erro ao carregar CSV:", erro));
 
 
-// 2. MOSTRAR TABELA
+// 2. MOSTRAR TABELA COM SELO DE ATUALIZAÇÃO
 function mostrarTabela(lista) {
   const tbody = document.querySelector("#resultado tbody");
   tbody.innerHTML = "";
 
   lista.forEach(item => {
+    // Define a cor do selo (verde para Dezembro, laranja para Junho)
+    const isAtualizado = item.status && item.status.includes("Dezembro");
+    const badgeClass = isAtualizado ? "status-atualizado" : "status-desatualizado";
+
     tbody.innerHTML += `
       <tr>
         <td>${item.local}</td>
@@ -47,19 +52,20 @@ function mostrarTabela(lista) {
         <td>${item.dia}</td>
         <td>${item.periodo}</td>
         <td>${item.entrada} - ${item.saida}</td>
+        <td><span class="${badgeClass}">${item.status || 'Junho 2026 (Desatualizado)'}</span></td>
       </tr>
     `;
   });
 }
 
 
-// 3. PREENCHER FILTROS (SEM DUPLICAR)
+// 3. PREENCHER FILTROS (ORGANIZADOS E SEM DUPLICIDADE)
 function preencherFiltros() {
 
-  const locais = [...new Set(medicos.map(m => m.local))];
-  const especialidades = [...new Set(medicos.map(m => m.especialidade))];
-  const dias = [...new Set(medicos.map(m => m.dia))];
-  const periodos = [...new Set(medicos.map(m => m.periodo))];
+  const locais = [...new Set(medicos.map(m => m.local))].filter(Boolean).sort();
+  const especialidades = [...new Set(medicos.map(m => m.especialidade))].filter(Boolean).sort();
+  const dias = [...new Set(medicos.map(m => m.dia))].filter(Boolean);
+  const periodos = [...new Set(medicos.map(m => m.periodo))].filter(Boolean);
 
   const selectLocal = document.getElementById("local");
   const selectEsp = document.getElementById("especialidade");
@@ -84,11 +90,11 @@ function preencherFiltros() {
 }
 
 
-// 4. EVENTO DO BOTÃO
+// 4. EVENTO DO BOTÃO DE BUSCA
 document.getElementById("buscar").addEventListener("click", filtrar);
 
 
-// 5. FILTRO
+// 5. FILTRAGEM DOS DADOS
 function filtrar() {
 
   const local = document.getElementById("local").value;
@@ -124,4 +130,3 @@ function filtrar() {
 
   mostrarTabela(filtrados);
 }
-
