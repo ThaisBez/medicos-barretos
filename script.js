@@ -59,18 +59,45 @@ function mostrarTabela(lista) {
 }
 
 
-// 3. PREENCHER FILTROS (ORGANIZADOS E SEM DUPLICIDADE)
+// 3. PREENCHER FILTROS (ORGANIZADOS E ORDENADOS CRONOLOGICAMENTE)
 function preencherFiltros() {
 
+  // Listas de ordem cronológica personalizada
+  const ordemDias = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+  const ordemPeriodos = ["Manhã", "Tarde", "Noite"];
+
+  // Locais e Especialidades em ordem alfabética
   const locais = [...new Set(medicos.map(m => m.local))].filter(Boolean).sort();
   const especialidades = [...new Set(medicos.map(m => m.especialidade))].filter(Boolean).sort();
-  const dias = [...new Set(medicos.map(m => m.dia))].filter(Boolean);
-  const periodos = [...new Set(medicos.map(m => m.periodo))].filter(Boolean);
+
+  // Dias da Semana ordenados de Segunda a Domingo
+  const dias = [...new Set(medicos.map(m => m.dia))]
+    .filter(Boolean)
+    .sort((a, b) => {
+      const idxA = ordemDias.findIndex(d => d.toLowerCase() === a.trim().toLowerCase());
+      const idxB = ordemDias.findIndex(d => d.toLowerCase() === b.trim().toLowerCase());
+      return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+    });
+
+  // Períodos ordenados (Manhã, Tarde, Noite)
+  const periodos = [...new Set(medicos.map(m => m.periodo))]
+    .filter(Boolean)
+    .sort((a, b) => {
+      const idxA = ordemPeriodos.findIndex(p => p.toLowerCase() === a.trim().toLowerCase());
+      const idxB = ordemPeriodos.findIndex(p => p.toLowerCase() === b.trim().toLowerCase());
+      return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+    });
 
   const selectLocal = document.getElementById("local");
   const selectEsp = document.getElementById("especialidade");
   const selectDia = document.getElementById("dia");
   const selectPer = document.getElementById("periodo");
+
+  // Mantém a opção padrão inicial nos seletores
+  selectLocal.innerHTML = '<option value="">Local</option>';
+  selectEsp.innerHTML = '<option value="">Especialidade</option>';
+  selectDia.innerHTML = '<option value="">Dia da semana</option>';
+  selectPer.innerHTML = '<option value="">Período</option>';
 
   locais.forEach(l => {
     selectLocal.innerHTML += `<option value="${l}">${l}</option>`;
