@@ -3,6 +3,7 @@ body {
   font-family: Arial, sans-serif;
   margin: 50px;  
 }
+
 h1 {
   text-align: center;
   color: #222f65;
@@ -11,20 +12,59 @@ h1 {
   text-transform: uppercase;
   font-weight: bold;
 }
+
 .sub1 {
   font-size: 25px;
   color: #222f65;
   text-align: center;
   margin-top: 20px;
 }
+
+/* ===== LEGENDA DE TRANSPARÊNCIA ===== */
+.legenda-status {
+  text-align: center;
+  color: #222f65;
+  font-size: 16px;
+  margin: 20px auto;
+  background-color: #eef2f7;
+  padding: 10px 16px;
+  border-radius: 8px;
+  width: fit-content;
+  border: 1px solid #cfd8dc;
+}
+
+/* ===== FILTROS E BOTÃO ===== */
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
 .filtros select {
-font-size: 20px;
-color: #222f65;
-font-weight: 500;
-padding: 10px;
-border: 1px solid #cfd8dc;
-border-radius: 6px;
-background-color: #ffffff;
+  font-size: 20px;
+  color: #222f65;
+  font-weight: 500;
+  padding: 10px;
+  border: 1px solid #cfd8dc;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.filtros button {
+  font-size: 20px;
+  padding: 10px 20px;
+  background-color: #2f5d8a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filtros button:hover {
+  background-color: #222f65;
 }
 
 /* ===== TABELA ===== */
@@ -71,3 +111,27 @@ table, th, td {
   border-color: #cfd8dc;
 }
 
+/* ===== SELOS DE STATUS DA ESCALA ===== */
+.status-atualizado {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid #a5d6a7;
+  font-size: 14px;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.status-desatualizado {
+  background-color: #fff3e0;
+  color: #e65100;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid #ffe0b2;
+  font-size: 14px;
+  white-space: nowrap;
+  display: inline-block;
+}
