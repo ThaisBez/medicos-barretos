@@ -13,8 +13,12 @@
 Busque médicos da rede municipal de saúde de Barretos por local de atendimento, especialidade e período.
 </p>
 
-<div class="filtros">
+<!-- Legenda explicativa sobre a data das escalas -->
+<p class="legenda-status">
+  🟢 <strong>Dezembro 2026</strong>: Escala confirmada no Portal da Saúde | 🟠 <strong>Junho 2026</strong>: Última escala geral disponibilizada
+</p>
 
+<div class="filtros">
         <select id="local">
             <option value="">Local</option>
         </select>
@@ -30,14 +34,11 @@ Busque médicos da rede municipal de saúde de Barretos por local de atendimento
         <select id="periodo">
             <option value="">Período</option>
         </select>
-    <button id="buscar">
-            🔍
-        </button>
 
-    </div>
+        <button id="buscar">🔍</button>
+</div>
 
     <table id="resultado">
-
         <thead>
             <tr>
                 <th>Local</th>
@@ -46,13 +47,11 @@ Busque médicos da rede municipal de saúde de Barretos por local de atendimento
                 <th>Dia da Semana</th>
                 <th>Período</th>
                 <th>Horário</th>
+                <th>Status da Escala</th>
             </tr>
         </thead>
-
         <tbody>
-
         </tbody>
-
     </table>
     <script src="script.js"></script>
 </body>
