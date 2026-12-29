@@ -135,3 +135,13 @@ table, th, td {
   white-space: nowrap;
   display: inline-block;
 }
+/* Estilo do link da fonte no rodapé */
+.fonte-dados a {
+  color: #2f5d8a;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.fonte-dados a:hover {
+  color: #222f65;
+}
